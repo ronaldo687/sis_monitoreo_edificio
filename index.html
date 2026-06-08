@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - Edificio 10 Pisos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #f0f2f5;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            color: #1a1f2e;
+        }
+        
+        .header-title {
+            color: #1a1f2e;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            font-size: 1.5rem;
+        }
+        
+        .text-muted {
+            color: #6b7280 !important;
+        }
+        
+        .topbar-corp {
+            background: #1a2744;
+            padding: 10px 0 10px 0;
+            margin-bottom: 0;
+            border-bottom: 3px solid #c8973a;
+        }
+        
+        .topbar-corp .brand-name {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        
+        .topbar-corp .brand-sub {
+            color: #c8973a;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .main-card {
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+            border: none;
+            border-top: 3px solid #1a2744;
+            padding: 28px;
+            transition: all 0.2s ease;
+        }
+        
+        .piso-row {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .piso-row:last-child {
+            border-bottom: none;
+        }
+        
+        .piso-label {
+            width: 90px;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        
+        .deptos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+        
+        .btn-depto {
+            border: none;
+            border-radius: 3px;
+            padding: 10px 0;
+            font-weight: 600;
+            color: white;
+            font-size: 0.85rem;
+            text-align: center;
+            letter-spacing: 0.3px;
+            box-shadow: none;
+            transition: all 0.15s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-depto:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            filter: brightness(1.05);
+        }
+        
+        .bg-al-dia {
+            background: #1a6b3a !important;
+            color: #ffffff !important;
+        }
+        
+        .bg-monto-pendiente {
+            background: #b07d1a !important;
+            color: #ffffff !important;
+        }
+        
+        .bg-con-deuda {
+            background: #8b1a1a !important;
+            color: #ffffff !important;
+        }
+        
+        .card-detalle {
+            border: none;
+            border-top: 3px solid #c8973a;
+            border-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+            background: #ffffff;
+            overflow: hidden;
+        }
+        
+        .card-detalle .card-header {
+            background: #1a2744;
+            color: #ffffff;
+            padding: 16px 22px;
+            border-bottom: none;
+        }
+        
+        .card-detalle .card-header h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .list-group-invoice .list-group-item {
+            border: none;
+            padding: 10px 0;
+            border-bottom: 1px solid #f3f4f6;
+            background: transparent;
+            color: #4b5563;
+            font-size: 0.9rem;
+        }
+        
+        .list-group-invoice .list-group-item:last-child {
+            border-bottom: none;
+        }
+        
+        .list-group-invoice .list-group-item span:last-child {
+            color: #1a1f2e !important;
+            font-weight: 600;
+        }
+        
+        .caja-monto-premium {
+            background: #f8f9fa;
+            border-radius: 3px;
+            padding: 14px 16px;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #1a2744;
+        }
+        
+        .seccion-comprobante {
+            background: #f8f9fa;
+            border-radius: 4px;
+            border: 1px dashed #d1d5db;
+            padding: 20px;
+        }
+        
+        .modal-premium {
+            background: #ffffff;
+            border-radius: 4px !important;
+            overflow: hidden;
+            border: none !important;
+        }
+        
+        .modal-premium-header {
+            background: #1a2744;
+            border-bottom: none !important;
+            padding: 18px 22px !important;
+        }
+        
+        .btn-dark {
+            background-color: #1a2744 !important;
+            border: 1px solid #1a2744 !important;
+            border-radius: 3px !important;
+            font-size: 0.85rem !important;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-dark:hover {
+            background-color: #243660 !important;
+        }
+        
+        .btn-primary {
+            background: #1a2744 !important;
+            border: none !important;
+            border-radius: 3px !important;
+            font-size: 0.88rem !important;
+            letter-spacing: 0.4px;
+        }
+        
+        .btn-primary:hover {
+            background: #243660 !important;
+        }
+        
+        .form-control {
+            background-color: #ffffff !important;
+            border: 1px solid #d1d5db !important;
+            color: #1a1f2e !important;
+            border-radius: 3px !important;
+            font-size: 0.9rem !important;
+        }
+        
+        .form-control:focus {
+            border-color: #1a2744 !important;
+            box-shadow: 0 0 0 2px rgba(26, 39, 68, 0.12) !important;
+        }
+        
+        .form-control::file-selector-button {
+            background-color: #f3f4f6 !important;
+            color: #1a1f2e !important;
+            border: 1px solid #d1d5db !important;
+        }
+        
+        .custom-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 15, 30, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        
+        .custom-popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .custom-popup-box {
+            background-color: #ffffff;
+            width: 90%;
+            max-width: 460px;
+            padding: 40px 36px 36px;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            transform: scale(0.92);
+            transition: transform 0.25s ease;
+            border-top: 4px solid #1a2744;
+        }
+        
+        .custom-popup-overlay.active .custom-popup-box {
+            transform: scale(1);
+        }
+        
+        .custom-popup-close-btn {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 1.4rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.15s ease;
+        }
+        
+        .custom-popup-close-btn:hover {
+            color: #1a1f2e;
+        }
+        
+        .custom-popup-title {
+            color: #1a6b3a;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: -0.2px;
+        }
+        
+        .custom-popup-message {
+            color: #4b5563;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            margin-bottom: 28px;
+        }
+        
+        .custom-popup-btn-action {
+            background-color: #1a2744;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 11px 36px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        
+        .custom-popup-btn-action:hover {
+            background-color: #243660;
+            transform: translateY(-1px);
+        }
+        
+        .custom-popup-btn-action:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar-corp">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <div class="brand-name">Administración de Propiedades</div>
+                <div class="brand-sub">Sistema de Gestión de Edificios</div>
+            </div>
+            <div style="text-align:right;">
+                <div style="color:#c8973a; font-size:0.72rem; letter-spacing:1.5px; text-transform:uppercase; font-weight:600;">Panel de Control</div>
+                <div style="color:#8fa3c8; font-size:0.7rem; letter-spacing:0.5px;">Acceso Administrativo</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 pt-2">
+            <div>
+                <h1 class="header-title m-0">Monitoreo de Estado &mdash; Edificio 10 Pisos</h1>
+                <p class="text-muted m-0 mt-1" style="font-size:0.85rem;">Sincronización automatizada basada en la Columna P (Estado) de la Matriz.</p>
+            </div>
+            <button class="btn btn-dark fw-bold px-4 py-2 d-flex align-items-center gap-2" onclick="sincronizarConSheets()" style="font-size:0.85rem; letter-spacing:0.4px;">
+                <i class="bi bi-arrow-clockwise" id="iconSync"></i> Sincronizar Sistema
+            </button>
+        </div>
+
+        <div id="errorBanner" class="alert alert-danger d-none fw-bold shadow-sm mb-4 rounded-3" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> <span id="errorMessage">Error detectado</span>
+        </div>
+
+        <div id="loader" class="text-center py-5 main-card mb-4 d-none">
+            <div class="spinner-border text-light mb-3" role="status" style="width: 3rem; height: 3rem;"></div>
+            <p class="text-muted m-0 fw-semibold">Extrayendo información desde Google Sheets...</p>
+        </div>
+
+        <div class="row g-4" id="panelPrincipal">
+            <div class="col-lg-7">
+                <div class="main-card">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 pb-3 border-bottom gap-2" style="border-color: rgba(148,163,184,0.12) !important;">
+                        <h5 class="m-0 fw-bold d-flex align-items-center gap-2">
+                            <i class="bi bi-grid-3x3-gap-fill text-secondary"></i> Mapa de Ocupación Visual
+                        </h5>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <span class="badge bg-al-dia px-2.5 py-1.5 rounded-2">Al día</span>
+                            <span class="badge bg-monto-pendiente px-2.5 py-1.5 rounded-2">Monto pendiente</span>
+                            <span class="badge bg-con-deuda px-2.5 py-1.5 rounded-2">Con deuda</span>
+                        </div>
+                    </div>
+                    <div id="contenedorPisos"></div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card card-detalle h-100">
+                    <div class="card-header d-flex align-items-center gap-2">
+                        <i class="bi bi-wallet2 fs-5"></i>
+                        <h5 class="m-0 fw-bold">Detalle Financiero</h5>
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column justify-content-center" id="panelDetail">
+                        <div class="text-center text-muted py-5" id="placeholderText">
+                            <i class="bi bi-building-up display-3 d-block mb-3 opacity-50"></i>
+                            <p class="fw-medium">Seleccione cualquier celda de departamento para desplegar el desglose y canales de pago.</p>
+                        </div>
+
+                        <div id="datosContenedor" class="d-none w-100">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h3 class="fw-bold m-0">Departamento <span id="lblDepto" style="color: #1a2744 !important;">---</span></h3>
+                                <span id="badgeEstado" class="badge fs-6 px-3 py-2 rounded-3">---</span>
+                            </div>
+
+                            <!-- QR ACTUALIZADO: ID = 1qs90dMUPzUB6qgpvnEVqsTc-8v1a6fnZ -->
+                            <div id="seccionQR" class="text-center mb-4 p-3 border rounded-4 bg-dark shadow-sm d-none" style="border-color: rgba(148,163,184,0.12) !important;">
+                                <p class="small fw-bold text-secondary mb-2">
+                                    <i class="bi bi-qr-code-scan"></i> CÓDIGO QR REGISTRADO (BANCO BCP)
+                                </p>
+                                <img id="imgQR" src="https://lh3.googleusercontent.com/d/1qs90dMUPzUB6qgpvnEVqsTc-8v1a6fnZ" alt="QR de Pago Real" class="img-fluid border p-2 bg-white shadow-sm" style="max-width: 160px; border-radius: 12px; cursor: zoom-in;" data-bs-toggle="modal" data-bs-target="#qrModal">
+                                <p class="text-muted mt-2 mb-0" style="font-size: 0.75rem;">
+                                    <i class="bi bi-arrows-fullscreen"></i> Presione la imagen para expandir a pantalla completa
+                                </p>
+                            </div>
+
+                            <div class="modal fade" id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content modal-premium shadow-lg">
+                                        <div class="modal-header modal-premium-header border-0 align-items-center">
+                                            <div class="d-flex align-items-center">
+                                                <div class="rounded-3 px-2 py-1 me-2 d-inline-flex align-items-center justify-content-center" style="height: 32px; width: 32px; background-color: #c8973a; color: white;">
+                                                    <i class="bi bi-qr-code-scan fs-5"></i>
+                                                </div>
+                                                <div>
+                                                    <h5 class="modal-title fw-bold text-white mb-0" id="qrModalLabel" style="font-size: 1.1rem;">Pasarela de Pago Digital</h5>
+                                                    <span class="fw-semibold" style="font-size: 0.75rem; color: #c8973a;">COMPROBACIÓN INMEDIATA</span>
+                                                </div>
+                                            </div>
+                                            <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                                        </div>
+                                        <div class="modal-body text-center p-4">
+                                            <div class="bg-white p-3 rounded-4 shadow-sm inline-block mx-auto mb-3" style="max-width: 280px;">
+                                                <!-- QR ACTUALIZADO: ID = 1qs90dMUPzUB6qgpvnEVqsTc-8v1a6fnZ -->
+                                                <img src="https://lh3.googleusercontent.com/d/1qs90dMUPzUB6qgpvnEVqsTc-8v1a6fnZ" alt="QR de Pago" class="img-fluid">
+                                            </div>
+                                            <p class="text-light opacity-75 small m-0">Escanee el código QR desde su App de BCP u otra entidad financiera.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.75rem; letter-spacing: 0.5px;">Residente Registrado</small>
+                                <span class="fs-5 fw-bold text-white" id="lblInquilino">---</span>
+                            </div>
+
+                            <h6 class="fw-bold mb-2 text-secondary small text-uppercase" style="letter-spacing: 0.5px;">Desglose Analítico</h6>
+                            <div class="list-group list-group-invoice mb-4">
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>Alquiler de Unidad</span> <span class="fw-bold" id="valAlquiler">0.00 Bs.</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>Mantenimiento Interno</span> <span class="fw-bold" id="valMantenimiento">0.00 Bs.</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>Servicio de Limpieza</span> <span class="fw-bold" id="valLimpieza">0.00 Bs.</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>Seguridad y Vigilancia</span> <span class="fw-bold" id="valSeguridad">0.00 Bs.</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>Consumo de Agua</span> <span class="fw-bold" id="valAgua">0.00 Bs.</span>
+                                </div>
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>Consumo de Electricidad</span> <span class="fw-bold" id="valElectricidad">0.00 Bs.</span>
+                                </div>
+                            </div>
+
+                            <div id="contenedorCajaMonto" class="caja-monto-premium d-flex justify-content-between align-items-center mb-4">
+                                <span class="fw-bold text-secondary" id="lblTextoMonto" style="font-size: 0.9rem;">Monto Total Estado:</span>
+                                <span class="h3 m-0 fw-bold" id="valTotal">0.00 Bs.</span>
+                            </div>
+
+                            <div id="seccionPago" class="seccion-comprobante d-none">
+                                <h6 class="fw-bold text-white mb-3 d-flex align-items-center gap-2">
+                                    <i class="bi bi-cloud-arrow-up text-secondary fs-5"></i> Cargar Comprobante Oficial
+                                </h6>
+                                <form id="formPago" onsubmit="event.preventDefault();">
+                                    <div class="mb-3">
+                                        <label id="lblInstruccionVoucher" for="archivoVoucher" class="form-label small fw-medium text-muted">Adjunte la captura o fotografía clara del documento:</label>
+                                        <input class="form-control form-control-sm rounded-2" type="file" id="archivoVoucher" accept="image/*" required>
+                                    </div>
+                                    <button type="button" id="btnSubirPago" class="btn btn-primary w-100 fw-bold py-2 rounded-3 shadow-sm" onclick="procesarEnvioPago()">
+                                        Confirmar y Enviar Operación
+                                    </button>
+                                </form>
+                                <div id="statusSubida" class="text-center small mt-2 d-none fw-bold"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="customPopupOverlay" class="custom-popup-overlay">
+        <div class="custom-popup-box">
+            <button class="custom-popup-close-btn" onclick="cerrarCustomPopup()">&times;</button>
+            <div class="custom-popup-title" id="customPopupTitle">✓ Solicitud Enviada</div>
+            <div class="custom-popup-message" id="customPopupMessage">
+                Tu solicitud fue enviada correctamente.<br><br> Para más detalles nos comunicaremos contigo mediante WhatsApp lo antes posible.
+            </div>
+            <button class="custom-popup-btn-action" id="customPopupBtn" onclick="cerrarCustomPopup()">Entendido</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        var baseDatosEdificio = {};
+        const URL_WEB_APP = "https://script.google.com/macros/s/AKfycbxdabkWcZFiF7Sm2-Vt6DnhH1Ro8zgKDTG9SXzp4FC2YvAZqo3-LMf9KJRiJESQA4EUzg/exec";
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const idUsuario = urlParams.get('id');
+            const loader = document.getElementById('loader');
+            if (idUsuario) {
+                if (loader) loader.classList.remove('d-none');
+                var panelIzquierdo = document.querySelector('.col-lg-7');
+                var panelDerecho = document.querySelector('.col-lg-5');
+                if (panelIzquierdo) panelIzquierdo.style.display = 'none';
+                if (panelDerecho) panelDerecho.className = 'col-lg-12';
+                fetch(URL_WEB_APP)
+                    .then(response => response.json())
+                    .then(datos => {
+                        baseDatosEdificio = datos;
+                        if (loader) loader.classList.add('d-none');
+                        document.getElementById('placeholderText').classList.add('d-none');
+                        document.getElementById('datosContenedor').classList.remove('d-none');
+                        mostrarDetalles(idUsuario);
+                    })
+                    .catch(err => {
+                        alert("Error al cargar datos remotos desde GitHub: " + err.message);
+                    });
+            } else {
+                sincronizarConSheets();
+            }
+        };
+
+        function abrirCustomPopup(titulo, mensaje, esError = false) {
+            const overlay = document.getElementById('customPopupOverlay');
+            const titleEl = document.getElementById('customPopupTitle');
+            const messageEl = document.getElementById('customPopupMessage');
+            const btnEl = document.getElementById('customPopupBtn');
+            titleEl.innerHTML = titulo;
+            messageEl.innerHTML = mensaje;
+            if (esError) {
+                titleEl.style.color = "#8b1a1a";
+                btnEl.style.backgroundColor = "#8b1a1a";
+                btnEl.style.boxShadow = "0 4px 12px rgba(139, 26, 26, 0.25)";
+            } else {
+                titleEl.style.color = "#1a6b3a";
+                btnEl.style.backgroundColor = "#1a2744";
+                btnEl.style.boxShadow = "0 4px 12px rgba(26, 39, 68, 0.2)";
+            }
+            overlay.classList.add('active');
+        }
+
+        function cerrarCustomPopup() {
+            document.getElementById('customPopupOverlay').classList.remove('active');
+        }
+
+        function sincronizarConSheets(callback) {
+            var loader = document.getElementById('loader');
+            var panel = document.getElementById('panelPrincipal');
+            if (loader && !callback) loader.classList.remove('d-none');
+            if (panel) panel.style.opacity = '0.2';
+            fetch(URL_WEB_APP)
+                .then(response => response.json())
+                .then(datos => {
+                    baseDatosEdificio = datos;
+                    renderizarEdificio();
+                    if (loader) loader.classList.add('d-none');
+                    if (panel) panel.style.opacity = '1';
+                    if (callback) callback();
+                })
+                .catch(err => {
+                    if (loader) loader.classList.add('d-none');
+                    if (panel) panel.style.opacity = '1';
+                    alert('Fallo de conexión con Google Sheets desde GitHub: ' + err.message);
+                });
+        }
+
+        function renderizarEdificio() {
+            var contenedor = document.getElementById('contenedorPisos');
+            if (!contenedor) return;
+            contenedor.innerHTML = '';
+            for (var p = 10; p >= 1; p--) {
+                var row = document.createElement('div');
+                row.className = 'piso-row';
+                var label = document.createElement('div');
+                label.className = 'piso-label';
+                label.innerText = 'Piso ' + p;
+                row.appendChild(label);
+                var grid = document.createElement('div');
+                grid.className = 'deptos-grid';
+                for (var d = 1; d <= 4; d++) {
+                    var idDepto = (p === 10) ? '100' + d : p + '0' + d;
+                    var data = baseDatosEdificio[String(idDepto)] || {
+                        estadoSheet: 'Con deuda'
+                    };
+                    var color = 'bg-con-deuda';
+                    var estadoNormalizado = data.estadoSheet.trim();
+                    if (estadoNormalizado === 'Al día') {
+                        color = 'bg-al-dia';
+                    } else if (estadoNormalizado === 'Monto pendiente') {
+                        color = 'bg-monto-pendiente';
+                    }
+                    var btn = document.createElement('button');
+                    btn.className = 'btn-depto ' + color;
+                    btn.innerText = idDepto;
+                    btn.onclick = (function(id) {
+                        return function() {
+                            mostrarDetalles(id);
+                        };
+                    })(idDepto);
+                    grid.appendChild(btn);
+                }
+                row.appendChild(grid);
+                contenedor.appendChild(row);
+            }
+        }
+
+        function mostrarDetalles(idDepto) {
+            var deptoData = baseDatosEdificio[String(idDepto)];
+            if (!deptoData) {
+                alert("No existen registros correspondientes al depto: " + idDepto);
+                return;
+            }
+            var statusDiv = document.getElementById('statusSubida');
+            if (statusDiv) {
+                statusDiv.innerText = '';
+                statusDiv.className = 'text-center small mt-2 d-none fw-bold';
+            }
+            document.getElementById('placeholderText').classList.add('d-none');
+            document.getElementById('datosContenedor').classList.remove('d-none');
+            document.getElementById('lblDepto').innerText = idDepto;
+            document.getElementById('lblInquilino').innerText = deptoData.inquilino;
+            document.getElementById('valAlquiler').innerText = deptoData.alquiler.toFixed(2) + ' Bs.';
+            document.getElementById('valMantenimiento').innerText = deptoData.mantenimiento.toFixed(2) + ' Bs.';
+            document.getElementById('valLimpieza').innerText = deptoData.limpieza.toFixed(2) + ' Bs.';
+            document.getElementById('valSeguridad').innerText = deptoData.seguridad.toFixed(2) + ' Bs.';
+            document.getElementById('valAgua').innerText = deptoData.agua.toFixed(2) + ' Bs.';
+            document.getElementById('valElectricidad').innerText = deptoData.electricity.toFixed(2) + ' Bs.';
+            var estadoStr = deptoData.estadoSheet.trim();
+            var badge = document.getElementById('badgeEstado');
+            var cajaMonto = document.getElementById('contenedorCajaMonto');
+            var lblTextoMonto = document.getElementById('lblTextoMonto');
+            var valTotal = document.getElementById('valTotal');
+            var lblInstruccionVoucher = document.getElementById('lblInstruccionVoucher');
+            badge.innerText = estadoStr;
+            if (estadoStr === 'Al día') {
+                badge.className = 'badge bg-al-dia fs-6 px-3 py-2 rounded-3';
+                cajaMonto.style.background = '#f0f7f3';
+                cajaMonto.style.borderLeftColor = '#1a6b3a';
+                cajaMonto.style.borderColor = '#c6dece';
+                valTotal.className = 'h3 m-0 fw-bold';
+                valTotal.style.color = '#1a6b3a';
+                lblTextoMonto.innerText = "Monto Total Cancelado:";
+                valTotal.innerText = deptoData.totalMora.toFixed(2) + ' Bs.';
+                document.getElementById('seccionQR').classList.add('d-none');
+                document.getElementById('seccionPago').classList.add('d-none');
+            } else if (estadoStr === 'Monto pendiente') {
+                badge.className = 'badge fs-6 px-3 py-2 bg-monto-pendiente rounded-3';
+                cajaMonto.style.background = '#fdf7ec';
+                cajaMonto.style.borderLeftColor = '#b07d1a';
+                cajaMonto.style.borderColor = '#e8d5a3';
+                valTotal.className = 'h3 m-0 fw-bold';
+                valTotal.style.color = '#b07d1a';
+                lblTextoMonto.innerText = "Monto Diferencia Pendiente:";
+                valTotal.innerText = deptoData.diferencia.toFixed(2) + ' Bs.';
+                lblInstruccionVoucher.innerText = "Cargar comprobante por la diferencia correspondiente:";
+                document.getElementById('seccionQR').classList.remove('d-none');
+                document.getElementById('seccionPago').classList.remove('d-none');
+            } else {
+                badge.className = 'badge bg-con-deuda fs-6 px-3 py-2 rounded-3';
+                cajaMonto.style.background = '#fdf0f0';
+                cajaMonto.style.borderLeftColor = '#8b1a1a';
+                cajaMonto.style.borderColor = '#e8c3c3';
+                valTotal.className = 'h3 m-0 fw-bold';
+                valTotal.style.color = '#8b1a1a';
+                lblTextoMonto.innerText = "Monto Total Acumulado:";
+                valTotal.innerText = deptoData.totalMora.toFixed(2) + ' Bs.';
+                lblInstruccionVoucher.innerText = "Adjunte la foto o captura del voucher inicial:";
+                document.getElementById('seccionQR').classList.remove('d-none');
+                document.getElementById('seccionPago').classList.remove('d-none');
+            }
+        }
+
+        function procesarEnvioPago() {
+            var fileInput = document.getElementById('archivoVoucher');
+            var idDepto = document.getElementById('lblDepto').innerText;
+            var btn = document.getElementById('btnSubirPago');
+            var statusDiv = document.getElementById('statusSubida');
+            var errorBanner = document.getElementById('errorBanner');
+            if (!fileInput.files || fileInput.files.length === 0) {
+                alert("Por favor, seleccione un archivo de imagen antes de despachar.");
+                return;
+            }
+            if (errorBanner) errorBanner.classList.add('d-none');
+            var file = fileInput.files[0];
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span> Subiendo al repositorio...';
+            if (statusDiv) {
+                statusDiv.classList.remove('d-none', 'text-danger', 'text-success');
+                statusDiv.classList.add('text-info');
+                statusDiv.innerText = "Almacenando archivo en Drive y actualizando matriz...";
+            }
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var base64Data = e.target.result.split(',')[1];
+                var datosParaEnviar = {
+                    idDepto: idDepto,
+                    nombreArchivo: "Voucher_Depto_" + idDepto + "_" + new Date().getTime() + ".jpg",
+                    tipoMime: file.type,
+                    datosBase64: base64Data
+                };
+                fetch(URL_WEB_APP, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'text/plain'
+                        },
+                        body: JSON.stringify(datosParaEnviar)
+                    })
+                    .then(() => {
+                        btn.disabled = false;
+                        btn.innerHTML = 'Confirmar y Enviar Operación';
+                        if (statusDiv) statusDiv.classList.add('d-none');
+                        abrirCustomPopup("✓ Comprobante Recibido", "El comprobante de pago para el <b>Departamento " + idDepto + "</b> ha sido cargado con éxito.<br><br>La administración verificará el depósito en la cuenta del Banco BCP. El estado de la matriz se actualizará en unos instantes.", false);
+                        document.getElementById('formPago').reset();
+                        setTimeout(function() {
+                            sincronizarConSheets(function() {
+                                if (typeof mostrarDetalles === 'function') {
+                                    mostrarDetalles(idDepto);
+                                }
+                            });
+                        }, 4000);
+                    })
+                    .catch(err => {
+                        btn.disabled = false;
+                        btn.innerHTML = 'Confirmar y Enviar Operación';
+                        if (statusDiv) statusDiv.classList.add('d-none');
+                        abrirCustomPopup("❌ Error Detectado", "Ocurrió un imprevisto técnico: <br><small class='text-danger'>" + err.message + "</small>", true);
+                    });
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+
+</html>
